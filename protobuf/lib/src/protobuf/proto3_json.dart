@@ -49,7 +49,10 @@ Object? _writeToProto3Json(
           typeRegistry, enumsAsNumbers);
     } else if (_isEnum(fieldType)) {
       final enumValue = fieldValue as ProtobufEnum;
-      return enumsAsNumbers ? enumValue.value : enumValue.name;
+      // An unknown value has no name to write.
+      return enumsAsNumbers || enumValue is UnknownEnumValue
+          ? enumValue.value
+          : enumValue.name;
     } else {
       final baseType = PbFieldType._baseType(fieldType);
       switch (baseType) {
@@ -228,7 +231,11 @@ void _mergeFromProto3Json(
             if ((result != null) || ignoreUnknownFields) return result;
             throw context.parseException('Unknown enum value', value);
           } else if (value is int) {
+            final unknownEnum = fieldInfo.unknownEnum;
             return fieldInfo.valueOf!(value) ??
+                (unknownEnum != null
+                    ? unknownEnum(_check32BitSignedProto3(value, context))
+                    : null) ??
                 (ignoreUnknownFields
                     ? null
                     : (throw context.parseException(

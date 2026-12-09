@@ -273,6 +273,10 @@ abstract class GeneratedMessage {
   /// default) and an unknown field or enum name is encountered. Otherwise the
   /// unknown field or enum is ignored.
   ///
+  /// An enum field of a proto3 file keeps an integer the enum does not define,
+  /// as an [UnknownEnumValue]. Other enum fields treat that integer like an
+  /// unknown enum name.
+  ///
   /// If [supportNamesWithUnderscores] is `true` (the default) field names in
   /// the JSON can be represented as either camel-case JSON-names or names with
   /// underscores. Otherwise only the JSON names are supported.
