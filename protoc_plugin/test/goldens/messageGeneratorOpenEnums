@@ -1,0 +1,49 @@
+class Contact extends $pb.GeneratedMessage {
+  factory Contact() => create();
+  Contact._() : super();
+  factory Contact.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory Contact.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'Contact', createEmptyInstance: create)
+    ..e<Contact_PhoneType>(1, _omitFieldNames ? '' : 'type', $pb.PbFieldType.OE, defaultOrMaker: Contact_PhoneType.MOBILE, valueOf: Contact_PhoneType.valueOf, enumValues: Contact_PhoneType.values, unknownEnum: Contact_PhoneType.$unknown)
+    ..m<$core.String, Contact_PhoneType>(2, _omitFieldNames ? '' : 'typeByName', entryClassName: 'Contact.TypeByNameEntry', keyFieldType: $pb.PbFieldType.OS, valueFieldType: $pb.PbFieldType.OE, valueOf: Contact_PhoneType.valueOf, enumValues: Contact_PhoneType.values, valueDefaultOrMaker: Contact_PhoneType.MOBILE, defaultEnumValue: Contact_PhoneType.MOBILE, unknownEnum: Contact_PhoneType.$unknown)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  Contact clone() => Contact()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  Contact copyWith(void Function(Contact) updates) => super.copyWith((message) => updates(message as Contact)) as Contact;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static Contact create() => Contact._();
+  Contact createEmptyInstance() => create();
+  static $pb.PbList<Contact> createRepeated() => $pb.PbList<Contact>();
+  @$core.pragma('dart2js:noInline')
+  static Contact getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Contact>(create);
+  static Contact? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  Contact_PhoneType get type => $_getN(0);
+  @$pb.TagNumber(1)
+  set type(Contact_PhoneType v) { $_setField(1, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasType() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearType() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $pb.PbMap<$core.String, Contact_PhoneType> get typeByName => $_getMap(1);
+}
+
+
+const _omitFieldNames = $core.bool.fromEnvironment('protobuf.omit_field_names');
+const _omitMessageNames = $core.bool.fromEnvironment('protobuf.omit_message_names');
