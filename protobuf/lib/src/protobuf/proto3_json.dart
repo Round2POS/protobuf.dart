@@ -4,7 +4,16 @@
 
 part of '../../protobuf.dart';
 
-Object? _writeToProto3Json(_FieldSet fs, TypeRegistry typeRegistry) {
+/// A well-known type's proto3 JSON writer that takes the writer options.
+///
+/// `AnyMixin.toProto3JsonHelper` is one: the message it holds can have enum
+/// fields.
+typedef _Proto3JsonWriterWithOptions = Object? Function(
+    GeneratedMessage message, TypeRegistry typeRegistry,
+    {bool enumsAsNumbers});
+
+Object? _writeToProto3Json(
+    _FieldSet fs, TypeRegistry typeRegistry, bool enumsAsNumbers) {
   String? convertToMapKey(dynamic key, int keyType) {
     final baseType = PbFieldType._baseType(keyType);
 
@@ -36,10 +45,11 @@ Object? _writeToProto3Json(_FieldSet fs, TypeRegistry typeRegistry) {
     if (fieldValue == null) return null;
 
     if (_isGroupOrMessage(fieldType!)) {
-      return _writeToProto3Json(
-          (fieldValue as GeneratedMessage)._fieldSet, typeRegistry);
+      return _writeToProto3Json((fieldValue as GeneratedMessage)._fieldSet,
+          typeRegistry, enumsAsNumbers);
     } else if (_isEnum(fieldType)) {
-      return (fieldValue as ProtobufEnum).name;
+      final enumValue = fieldValue as ProtobufEnum;
+      return enumsAsNumbers ? enumValue.value : enumValue.name;
     } else {
       final baseType = PbFieldType._baseType(fieldType);
       switch (baseType) {
@@ -83,8 +93,13 @@ Object? _writeToProto3Json(_FieldSet fs, TypeRegistry typeRegistry) {
   }
 
   final meta = fs._meta;
-  if (meta.toProto3Json != null) {
-    return meta.toProto3Json!(fs._message!, typeRegistry);
+  final wellKnownWriter = meta.toProto3Json;
+  if (wellKnownWriter != null) {
+    if (wellKnownWriter is _Proto3JsonWriterWithOptions) {
+      return wellKnownWriter(fs._message!, typeRegistry,
+          enumsAsNumbers: enumsAsNumbers);
+    }
+    return wellKnownWriter(fs._message!, typeRegistry);
   }
 
   final result = <String, dynamic>{};

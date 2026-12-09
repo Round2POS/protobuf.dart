@@ -256,9 +256,14 @@ abstract class GeneratedMessage {
   ///
   /// Unknown field data, data for which there is no metadata for the associated
   /// field, will not be included.
+  ///
+  /// Enum fields hold their value's name. If [enumsAsNumbers] is `true`, they
+  /// hold the integer number instead, in nested messages, lists and map values
+  /// too. [mergeFromProto3Json] reads both forms.
   Object? toProto3Json(
-          {TypeRegistry typeRegistry = const TypeRegistry.empty()}) =>
-      _writeToProto3Json(_fieldSet, typeRegistry);
+          {TypeRegistry typeRegistry = const TypeRegistry.empty(),
+          bool enumsAsNumbers = false}) =>
+      _writeToProto3Json(_fieldSet, typeRegistry, enumsAsNumbers);
 
   /// Merges field values from [json], a JSON object using proto3 encoding.
   ///

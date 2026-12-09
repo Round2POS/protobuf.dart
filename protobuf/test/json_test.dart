@@ -71,6 +71,13 @@ void main() {
     expect(example.hasEnm, isFalse);
   });
 
+  test('testProto3JsonEnumsAsNumbers', () {
+    final message = T()..mergeFromProto3Json({'enm': 'b'});
+    expect(message.toProto3Json(), {'enm': 'b'});
+    expect(message.toProto3Json(enumsAsNumbers: true), {'enm': 2});
+    expect(T()..mergeFromProto3Json({'enm': 2}), message);
+  });
+
   test('testWriteToJson', () {
     final json = example.writeToJson();
     checkJsonMap(jsonDecode(json));

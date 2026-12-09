@@ -1,0 +1,32 @@
+// Copyright (c) 2025, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package proto3_enum;
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+enum Color {
+  COLOR_UNSPECIFIED = 0;
+  RED = 1;
+  GREEN = 2;
+}
+
+message Inner {
+  Color color = 1;
+}
+
+message EnumHolder {
+  Color color = 1;
+  repeated Color packed_colors = 2;
+  repeated Color unpacked_colors = 3 [packed = false];
+  map<string, Color> color_map = 4;
+  Inner inner = 5;
+  repeated Inner inners = 6;
+  google.protobuf.Timestamp time = 7;
+  google.protobuf.Value value = 8;
+  int32 count = 9;
+}
