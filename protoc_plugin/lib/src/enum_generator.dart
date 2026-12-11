@@ -84,6 +84,16 @@ class EnumGenerator extends ProtobufContainer {
   @override
   FileGenerator? get fileGen => parent.fileGen;
 
+  /// Whether this enum is open.
+  ///
+  /// A field of an open enum keeps numbers the enum does not define. Enums of
+  /// proto3 files are open, and proto2 ones are closed.
+  bool get isOpen => fileGen!.syntax == ProtoSyntax.proto3;
+
+  /// The name of the private subclass for the values of an open enum that
+  /// the enum does not define.
+  String get _unknownClassname => '_$classname\$Unknown';
+
   /// Make this enum available as a field type.
   void register(GenerationContext ctx) {
     ctx.registerFieldType(this);
@@ -180,10 +190,29 @@ class EnumGenerator extends ProtobufContainer {
           ' $protobufImportPrefix.ProtobufEnum.initByValue(values);');
       out.println('static $classname? valueOf($coreImportPrefix.int value) =>'
           ' _byValue[value];');
+      if (isOpen) {
+        out.println(
+            'static $classname \$unknown($coreImportPrefix.int value) =>'
+            ' $_unknownClassname(value);');
+      }
       out.println();
 
       out.println('const $classname._(super.v, super.n);');
     });
+
+    if (isOpen) {
+      if (_descriptor.options.deprecated) {
+        out.println(
+            '@$coreImportPrefix.Deprecated(\'This enum is deprecated\')');
+      }
+      out.addBlock(
+          'class $_unknownClassname extends $classname'
+              ' with $protobufImportPrefix.UnknownEnumValue {',
+          '}\n', () {
+        out.println(
+            "$_unknownClassname($coreImportPrefix.int v) : super._(v, '');");
+      });
+    }
   }
 
   /// Writes a Dart constant containing the JSON for the EnumProtoDescriptor.

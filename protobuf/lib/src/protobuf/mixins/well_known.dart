@@ -77,7 +77,8 @@ mixin AnyMixin implements GeneratedMessage {
   //       "value": "1.212s"
   //     }
   static Object toProto3JsonHelper(
-      GeneratedMessage message, TypeRegistry typeRegistry) {
+      GeneratedMessage message, TypeRegistry typeRegistry,
+      {bool enumsAsNumbers = false}) {
     final any = message as AnyMixin;
     final info = typeRegistry.lookup(_typeNameFromUrl(any.typeUrl));
     if (info == null) {
@@ -85,7 +86,8 @@ mixin AnyMixin implements GeneratedMessage {
           'The type of the Any message (${any.typeUrl}) is not in the given typeRegistry.');
     }
     final unpacked = info.createEmptyInstance!()..mergeFromBuffer(any.value);
-    final proto3Json = unpacked.toProto3Json(typeRegistry: typeRegistry);
+    final proto3Json = unpacked.toProto3Json(
+        typeRegistry: typeRegistry, enumsAsNumbers: enumsAsNumbers);
     if (info.toProto3Json == null) {
       final map = proto3Json as Map<String, dynamic>;
       map['@type'] = any.typeUrl;

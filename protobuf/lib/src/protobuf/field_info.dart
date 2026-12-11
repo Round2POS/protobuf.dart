@@ -93,6 +93,13 @@ class FieldInfo<T> {
   /// Only available in enum fields.
   final ValueOfFunc? valueOf;
 
+  /// Creates the value for an enum number that [valueOf] does not know.
+  ///
+  /// Only set on open enum fields, the enum fields of proto3 files. On a
+  /// field without it, the decoder treats an unknown number as an unknown
+  /// field.
+  final UnknownEnumFunc? unknownEnum;
+
   /// Function to verify items when adding to a repeated field.
   ///
   /// Only available in repeated fields.
@@ -104,6 +111,7 @@ class FieldInfo<T> {
       this.valueOf,
       this.enumValues,
       this.defaultEnumValue,
+      this.unknownEnum,
       String? protoName})
       : makeDefault = findMakeDefault(type, defaultOrMaker),
         check = null,
@@ -122,6 +130,7 @@ class FieldInfo<T> {
         type = 0,
         makeDefault = null,
         valueOf = null,
+        unknownEnum = null,
         check = null,
         enumValues = null,
         defaultEnumValue = null,
@@ -129,7 +138,11 @@ class FieldInfo<T> {
 
   FieldInfo.repeated(this.name, this.tagNumber, this.index, this.type,
       CheckFunc<T> this.check, this.subBuilder,
-      {this.valueOf, this.enumValues, this.defaultEnumValue, String? protoName})
+      {this.valueOf,
+      this.enumValues,
+      this.defaultEnumValue,
+      this.unknownEnum,
+      String? protoName})
       : makeDefault = (() => PbList<T>(check: check)),
         _protoName = protoName,
         assert(_isRepeated(type)),

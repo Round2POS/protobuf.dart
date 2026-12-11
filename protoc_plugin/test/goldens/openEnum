@@ -1,0 +1,22 @@
+class PhoneType extends $pb.ProtobufEnum {
+  static const PhoneType MOBILE = PhoneType._(0, _omitEnumNames ? '' : 'MOBILE');
+  static const PhoneType HOME = PhoneType._(1, _omitEnumNames ? '' : 'HOME');
+
+  static const $core.List<PhoneType> values = <PhoneType> [
+    MOBILE,
+    HOME,
+  ];
+
+  static final $core.Map<$core.int, PhoneType> _byValue = $pb.ProtobufEnum.initByValue(values);
+  static PhoneType? valueOf($core.int value) => _byValue[value];
+  static PhoneType $unknown($core.int value) => _PhoneType$Unknown(value);
+
+  const PhoneType._(super.v, super.n);
+}
+
+class _PhoneType$Unknown extends PhoneType with $pb.UnknownEnumValue {
+  _PhoneType$Unknown($core.int v) : super._(v, '');
+}
+
+
+const _omitEnumNames = $core.bool.fromEnvironment('protobuf.omit_enum_names');

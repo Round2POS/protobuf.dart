@@ -121,6 +121,15 @@ class ProtobufField {
     return generator._descriptor.options.mapEntry;
   }
 
+  /// Whether this enum field keeps numbers its enum does not define.
+  ///
+  /// A field of a proto3 file is open. A proto2 field stays closed, even when
+  /// its enum comes from a proto3 file.
+  bool get isOpenEnum =>
+      baseType.isEnum &&
+      parent.fileGen!.syntax == ProtoSyntax.proto3 &&
+      (baseType.generator as EnumGenerator).isOpen;
+
   /// Whether this field should have a `hazzer` generated.
   bool get hasPresence {
     // NB. Map fields are represented as repeated message fields
@@ -242,6 +251,9 @@ class ProtobufField {
         named['enumValues'] = '$valueType.values';
         named['valueDefaultOrMaker'] = value.generateDefaultFunction();
         named['defaultEnumValue'] = value.generateDefaultFunction();
+        if (value.isOpenEnum) {
+          named['unknownEnum'] = '$valueType.\$unknown';
+        }
       }
       if (package != '') {
         named['packageName'] =
@@ -264,6 +276,9 @@ class ProtobufField {
           named['valueOf'] = '$type.valueOf';
           named['enumValues'] = '$type.values';
           named['defaultEnumValue'] = generateDefaultFunction();
+          if (isOpenEnum) {
+            named['unknownEnum'] = '$type.\$unknown';
+          }
         }
       }
     } else {
@@ -275,6 +290,9 @@ class ProtobufField {
         named['defaultOrMaker'] = makeDefault;
         named['valueOf'] = '$type.valueOf';
         named['enumValues'] = '$type.values';
+        if (isOpenEnum) {
+          named['unknownEnum'] = '$type.\$unknown';
+        }
         invocation = 'e<$type>';
       } else if (makeDefault == null) {
         switch (type) {
