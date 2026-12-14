@@ -39,9 +39,11 @@ class DartMixin extends $pb.GeneratedMessage {
   factory DartMixin.fromBuffer($core.List<$core.int> i,
           [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromBuffer(i, r);
-  factory DartMixin.fromJson($core.String i,
-          [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(i, r);
+  factory DartMixin.fromJson($core.Map<$core.String, $core.dynamic> json) =>
+      create()..mergeFromProto3Json(json, ignoreUnknownFields: true);
+  $core.Map<$core.String, $core.dynamic> toJson() =>
+      toProto3Json(enumsAsNumbers: true)!
+          as $core.Map<$core.String, $core.dynamic>;
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DartMixin',
@@ -131,9 +133,11 @@ class Imports extends $pb.GeneratedMessage {
   factory Imports.fromBuffer($core.List<$core.int> i,
           [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromBuffer(i, r);
-  factory Imports.fromJson($core.String i,
-          [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(i, r);
+  factory Imports.fromJson($core.Map<$core.String, $core.dynamic> json) =>
+      create()..mergeFromProto3Json(json, ignoreUnknownFields: true);
+  $core.Map<$core.String, $core.dynamic> toJson() =>
+      toProto3Json(enumsAsNumbers: true)!
+          as $core.Map<$core.String, $core.dynamic>;
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Imports',
@@ -219,6 +223,11 @@ class Dart_options {
       _omitFieldNames ? '' : 'dartName',
       28700919,
       $pb.PbFieldType.OS);
+  static final label = $pb.Extension<$core.String>(
+      _omitMessageNames ? '' : 'google.protobuf.EnumValueOptions',
+      _omitFieldNames ? '' : 'label',
+      28125062,
+      $pb.PbFieldType.OS);
   static void registerAllExtensions($pb.ExtensionRegistry registry) {
     registry.add(imports);
     registry.add(defaultMixin);
@@ -228,6 +237,7 @@ class Dart_options {
     registry.add(overrideHasMethod);
     registry.add(overrideClearMethod);
     registry.add(dartName);
+    registry.add(label);
   }
 }
 
