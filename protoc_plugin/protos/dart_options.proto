@@ -77,3 +77,10 @@ extend google.protobuf.FieldOptions {
   // methods in the generated Dart file. Should be lowerCamelCase.
   optional string dart_name = 28700919;
 }
+
+extend google.protobuf.EnumValueOptions {
+  // A display name for the enum value, e.g. "Pax" for PAYMENT_PROVIDER_PAX.
+  // Its enum class then gets a `label` getter; a value without one reads as
+  // its number.
+  optional string label = 28125062;
+}

@@ -29,6 +29,7 @@ TEST_PROTO_LIST = \
 	default_value_escape \
 	entity \
 	enum_extension \
+	enum_label \
 	enum_name \
 	extend_unittest \
 	ExtensionEnumNameConflict \
