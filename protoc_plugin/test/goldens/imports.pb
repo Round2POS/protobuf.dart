@@ -22,7 +22,8 @@ class M extends $pb.GeneratedMessage {
   factory M() => create();
   M._() : super();
   factory M.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
-  factory M.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+  factory M.fromJson($core.Map<$core.String, $core.dynamic> json) => create()..mergeFromProto3Json(json, ignoreUnknownFields: true);
+  $core.Map<$core.String, $core.dynamic> toJson() => toProto3Json(enumsAsNumbers: true)! as $core.Map<$core.String, $core.dynamic>;
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'M', createEmptyInstance: create)
     ..aOM<M>(1, _omitFieldNames ? '' : 'm', subBuilder: M.create)

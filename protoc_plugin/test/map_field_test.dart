@@ -160,15 +160,15 @@ void main() {
     var testMap = TestMap();
     setValues(testMap);
 
-    testMap = TestMap.fromJson(testMap.writeToJson());
+    testMap = (TestMap()..mergeFromJson(testMap.writeToJson()));
     expectMapValuesSet(testMap);
 
     updateValues(testMap);
-    testMap = TestMap.fromJson(testMap.writeToJson());
+    testMap = (TestMap()..mergeFromJson(testMap.writeToJson()));
     expectMapValuesUpdated(testMap);
 
     testMap.clear();
-    testMap = TestMap.fromJson(testMap.writeToJson());
+    testMap = (TestMap()..mergeFromJson(testMap.writeToJson()));
     expectEmpty(testMap);
   });
 
@@ -301,7 +301,7 @@ void main() {
     }
 
     testValues(TestMap.fromBuffer(testMap.writeToBuffer()));
-    testValues(TestMap.fromJson(testMap.writeToJson()));
+    testValues((TestMap()..mergeFromJson(testMap.writeToJson())));
   });
 
   test('Calling getField on map fields using reflective API works.', () {

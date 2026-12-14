@@ -346,9 +346,13 @@ class MessageGenerator extends ProtobufContainer {
           'factory $classname.fromBuffer($coreImportPrefix.List<$coreImportPrefix.int> i,'
           ' [$protobufImportPrefix.ExtensionRegistry r = $protobufImportPrefix.ExtensionRegistry.EMPTY])'
           ' => create()..mergeFromBuffer(i, r);');
-      out.println('factory $classname.fromJson($coreImportPrefix.String i,'
-          ' [$protobufImportPrefix.ExtensionRegistry r = $protobufImportPrefix.ExtensionRegistry.EMPTY])'
-          ' => create()..mergeFromJson(i, r);');
+      if (_isWellKnownType) {
+        out.println('factory $classname.fromJson($coreImportPrefix.String i,'
+            ' [$protobufImportPrefix.ExtensionRegistry r = $protobufImportPrefix.ExtensionRegistry.EMPTY])'
+            ' => create()..mergeFromJson(i, r);');
+      } else {
+        _generateJsonSerializableShape(out);
+      }
 
       out.println();
       for (final oneof in _oneofNames) {
@@ -436,6 +440,20 @@ class MessageGenerator extends ProtobufContainer {
       mixin?.injectHelpers(out);
     });
     out.println();
+  }
+
+  /// True for google.protobuf messages; their proto3 JSON is often a string or a scalar, not an object.
+  bool get _isWellKnownType => package == 'google.protobuf';
+
+  /// Writes the `fromJson(Map)` factory and `toJson()` method json_serializable looks for, in proto3 JSON.
+  ///   - A Dart model holding this message then needs no annotation for it.
+  ///   - Reading takes enum numbers or names and skips unknown keys; writing puts enums as numbers.
+  void _generateJsonSerializableShape(IndentingWriter out) {
+    final map = '$coreImportPrefix.Map<$coreImportPrefix.String, $coreImportPrefix.dynamic>';
+    out.println('factory $classname.fromJson($map json)'
+        ' => create()..mergeFromProto3Json(json, ignoreUnknownFields: true);');
+    out.println('$map toJson()'
+        ' => toProto3Json(enumsAsNumbers: true)! as $map;');
   }
 
   void _generateFactory(IndentingWriter out) {
