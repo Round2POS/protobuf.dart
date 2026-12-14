@@ -19,7 +19,8 @@ class Empty extends $pb.GeneratedMessage {
   factory Empty() => create();
   Empty._() : super();
   factory Empty.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
-  factory Empty.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+  factory Empty.fromJson($core.Map<$core.String, $core.dynamic> json) => create()..mergeFromProto3Json(json, ignoreUnknownFields: true);
+  $core.Map<$core.String, $core.dynamic> toJson() => toProto3Json(enumsAsNumbers: true)! as $core.Map<$core.String, $core.dynamic>;
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'Empty', createEmptyInstance: create)
     ..hasRequiredFields = false
