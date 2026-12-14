@@ -129,65 +129,33 @@ void _mergeFromCodedBufferReader(BuilderInfo meta, _FieldSet fs,
       case PbFieldType._REPEATED_BOOL:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            // No need to check the element as for `bool` fields we only need to
-            // check that the value is not null, and we know in `add` below that
-            // the value isn't null (`readBool` doesn't return `null`).
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readBool());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readBool()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readBool());
+          list.add(input.readBool());
         }
         break;
       case PbFieldType._REPEATED_BYTES:
         final list = fs._ensureRepeatedField(meta, fi);
-        list._checkModifiable('add');
-        list._addUnchecked(input.readBytes());
+        list.add(input.readBytes());
         break;
       case PbFieldType._REPEATED_STRING:
         final list = fs._ensureRepeatedField(meta, fi);
-        list._checkModifiable('add');
-        list._addUnchecked(input.readString());
+        list.add(input.readString());
         break;
       case PbFieldType._REPEATED_FLOAT:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readFloat());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readFloat()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readFloat());
+          list.add(input.readFloat());
         }
         break;
       case PbFieldType._REPEATED_DOUBLE:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readDouble());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readDouble()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readDouble());
+          list.add(input.readDouble());
         }
         break;
       case PbFieldType._REPEATED_ENUM:
@@ -204,171 +172,81 @@ void _mergeFromCodedBufferReader(BuilderInfo meta, _FieldSet fs,
       case PbFieldType._REPEATED_INT32:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readInt32());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readInt32()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readInt32());
+          list.add(input.readInt32());
         }
         break;
       case PbFieldType._REPEATED_INT64:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readInt64());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readInt64()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readInt64());
+          list.add(input.readInt64());
         }
         break;
       case PbFieldType._REPEATED_SINT32:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readSint32());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readSint32()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readSint32());
+          list.add(input.readSint32());
         }
         break;
       case PbFieldType._REPEATED_SINT64:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readSint64());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readSint64()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readSint64());
+          list.add(input.readSint64());
         }
         break;
       case PbFieldType._REPEATED_UINT32:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readUint32());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readUint32()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readUint32());
+          list.add(input.readUint32());
         }
         break;
       case PbFieldType._REPEATED_UINT64:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readUint64());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readUint64()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readUint64());
+          list.add(input.readUint64());
         }
         break;
       case PbFieldType._REPEATED_FIXED32:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readFixed32());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readFixed32()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readFixed32());
+          list.add(input.readFixed32());
         }
         break;
       case PbFieldType._REPEATED_FIXED64:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readFixed64());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readFixed64()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readFixed64());
+          list.add(input.readFixed64());
         }
         break;
       case PbFieldType._REPEATED_SFIXED32:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readSfixed32());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readSfixed32()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readSfixed32());
+          list.add(input.readSfixed32());
         }
         break;
       case PbFieldType._REPEATED_SFIXED64:
         final list = fs._ensureRepeatedField(meta, fi);
         if (wireType == WIRETYPE_LENGTH_DELIMITED) {
-          final limit = input.readInt32();
-          if (limit != 0) {
-            list._checkModifiable('add');
-            input._withLimit(limit, () {
-              while (!input.isAtEnd()) {
-                list._addUnchecked(input.readSfixed64());
-              }
-            });
-          }
+          _readPacked(input, () => list.add(input.readSfixed64()));
         } else {
-          list._checkModifiable('add');
-          list._addUnchecked(input.readSfixed64());
+          list.add(input.readSfixed64());
         }
         break;
       case PbFieldType._REPEATED_MESSAGE:
@@ -388,6 +266,14 @@ void _mergeFromCodedBufferReader(BuilderInfo meta, _FieldSet fs,
         throw UnsupportedError('Unknown field type $fieldType');
     }
   }
+}
+
+void _readPacked(CodedBufferReader input, void Function() readFunc) {
+  input._withLimit(input.readInt32(), () {
+    while (!input.isAtEnd()) {
+      readFunc();
+    }
+  });
 }
 
 void _readPackableToListEnum(

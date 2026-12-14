@@ -97,7 +97,8 @@ void main() {
   test('testBase64Decode', () {
     String optionalBytes(String from, String to) {
       final json = testAllJsonTypes.replaceAll(from, to);
-      return String.fromCharCodes(TestAllTypes.fromJson(json).optionalBytes);
+      return String.fromCharCodes(
+          (TestAllTypes()..mergeFromJson(json)).optionalBytes);
     }
 
     expect(optionalBytes(':"MTE2",', ':"SGVsbG8sIHdvcmxk",'), 'Hello, world');
@@ -118,8 +119,9 @@ void main() {
   });
 
   test('testParseUnsigned', () {
-    final parsed = TestAllTypes.fromJson(
-        '{"4":"17293822573397606400","8":"17293822573397606401"}');
+    final parsed = (TestAllTypes()
+      ..mergeFromJson(
+          '{"4":"17293822573397606400","8":"17293822573397606401"}'));
     final expected = TestAllTypes();
     expected.optionalUint64 = Int64.parseHex('f0000000ffff0000');
     expected.optionalFixed64 = Int64.parseHex('f0000000ffff0001');
@@ -131,35 +133,36 @@ void main() {
     test('WithDecimal', () {
       final json = '{"12":1.2}';
       final proto = TestAllTypes()..optionalDouble = 1.2;
-      expect(TestAllTypes.fromJson(json), proto);
+      expect((TestAllTypes()..mergeFromJson(json)), proto);
       expect(proto.writeToJson(), json);
     });
 
     test('WholeNumber', () {
       final json = '{"12":5}';
       final proto = TestAllTypes()..optionalDouble = 5.0;
-      expect(TestAllTypes.fromJson(json), proto);
+      expect((TestAllTypes()..mergeFromJson(json)), proto);
       expect(proto.writeToJson(), json);
     });
 
     test('Infinity', () {
       final json = '{"12":"Infinity"}';
       final proto = TestAllTypes()..optionalDouble = double.infinity;
-      expect(TestAllTypes.fromJson(json), proto);
+      expect((TestAllTypes()..mergeFromJson(json)), proto);
       expect(proto.writeToJson(), json);
     });
 
     test('NegativeInfinity', () {
       final json = '{"12":"-Infinity"}';
       final proto = TestAllTypes()..optionalDouble = double.negativeInfinity;
-      expect(TestAllTypes.fromJson(json), proto);
+      expect((TestAllTypes()..mergeFromJson(json)), proto);
       expect(proto.writeToJson(), json);
     });
   });
 
   test('testParseUnsignedLegacy', () {
-    final parsed = TestAllTypes.fromJson(
-        '{"4":"-1152921500311945216","8":"-1152921500311945215"}');
+    final parsed = (TestAllTypes()
+      ..mergeFromJson(
+          '{"4":"-1152921500311945216","8":"-1152921500311945215"}'));
     final expected = TestAllTypes();
     expected.optionalUint64 = Int64.parseHex('f0000000ffff0000');
     expected.optionalFixed64 = Int64.parseHex('f0000000ffff0001');
@@ -168,21 +171,21 @@ void main() {
   });
 
   test('testFixed32IntNegative', () {
-    var message = foo.Inner.fromJson('{"5": -1}');
+    var message = (foo.Inner()..mergeFromJson('{"5": -1}'));
     expect(message.count, 4294967295);
-    message = foo.Inner.fromJson('{"5": -2080294357}');
+    message = (foo.Inner()..mergeFromJson('{"5": -2080294357}'));
     expect(message.count, 2214672939);
   });
 
   test('testUint32Negative', () {
-    var message = foo.Inner.fromJson('{"6": -1}');
+    var message = (foo.Inner()..mergeFromJson('{"6": -1}'));
     expect(message.countUint32, 4294967295);
-    message = foo.Inner.fromJson('{"6": -2080294357}');
+    message = (foo.Inner()..mergeFromJson('{"6": -2080294357}'));
     expect(message.countUint32, 2214672939);
   });
 
   test('testParse', () {
-    expect(TestAllTypes.fromJson(testAllJsonTypes), getAllSet());
+    expect((TestAllTypes()..mergeFromJson(testAllJsonTypes)), getAllSet());
   });
 
   test('testExtensionsOutput', () {
@@ -191,26 +194,26 @@ void main() {
 
   test('testExtensionsParse', () {
     final registry = getExtensionRegistry();
-    expect(TestAllExtensions.fromJson(testAllJsonTypes, registry),
+    expect((TestAllExtensions()..mergeFromJson(testAllJsonTypes, registry)),
         getAllExtensionsSet());
   });
 
   test('testUnknownEnumValueInOptionalField', () {
     // optional NestedEnum optional_nested_enum = 21;
-    final message = TestAllTypes.fromJson('{"21": 4}');
+    final message = (TestAllTypes()..mergeFromJson('{"21": 4}'));
     // 4 is an unknown value.
     expect(message.optionalNestedEnum, equals(TestAllTypes_NestedEnum.FOO));
   });
 
   test('testUnknownEnumValueInRepeatedField', () {
     // repeated NestedEnum repeated_nested_enum = 51;
-    var message = TestAllTypes.fromJson('{"51": [4]}');
+    var message = (TestAllTypes()..mergeFromJson('{"51": [4]}'));
     // 4 is an unknown value, which should default to the enum's default value.
     expect(message.repeatedNestedEnum, equals([TestAllTypes_NestedEnum.FOO]));
 
     // 1 (FOO) and 2 (BAR) are known values. All unknowns should fill in to
     // the default enum value (FOO).
-    message = TestAllTypes.fromJson('{"51": [1, 4, 2, 4, 1, 4]}');
+    message = (TestAllTypes()..mergeFromJson('{"51": [1, 4, 2, 4, 1, 4]}'));
     expect(
         message.repeatedNestedEnum,
         equals([

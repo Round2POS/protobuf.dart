@@ -98,6 +98,79 @@ void main() {
         'test/goldens/messageGeneratorEnums.meta');
   });
 
+  // A repeated enum field trips an assert in generateDefaultFunction, so
+  // proto3_enum.proto covers that case instead.
+  test('testMessageGeneratorOpenEnums', () {
+    final options = parseGenerationOptions(
+        CodeGeneratorRequest()..parameter = 'disable_constructor_args',
+        CodeGeneratorResponse())!;
+    final proto3File = FileDescriptorProto()..syntax = 'proto3';
+    final phoneTypeField = FieldDescriptorProto()
+      ..type = FieldDescriptorProto_Type.TYPE_ENUM
+      ..typeName = '.Contact.PhoneType';
+    final contact = DescriptorProto()
+      ..name = 'Contact'
+      ..field.addAll([
+        // PhoneType type = 1;
+        phoneTypeField.deepCopy()
+          ..name = 'type'
+          ..jsonName = 'type'
+          ..number = 1
+          ..label = FieldDescriptorProto_Label.LABEL_OPTIONAL,
+        // map<string, PhoneType> type_by_name = 2;
+        FieldDescriptorProto()
+          ..name = 'type_by_name'
+          ..jsonName = 'typeByName'
+          ..number = 2
+          ..label = FieldDescriptorProto_Label.LABEL_REPEATED
+          ..type = FieldDescriptorProto_Type.TYPE_MESSAGE
+          ..typeName = '.Contact.TypeByNameEntry',
+      ])
+      ..nestedType.add(DescriptorProto()
+        ..name = 'TypeByNameEntry'
+        ..field.addAll([
+          FieldDescriptorProto()
+            ..name = 'key'
+            ..jsonName = 'key'
+            ..number = 1
+            ..label = FieldDescriptorProto_Label.LABEL_OPTIONAL
+            ..type = FieldDescriptorProto_Type.TYPE_STRING,
+          phoneTypeField.deepCopy()
+            ..name = 'value'
+            ..jsonName = 'value'
+            ..number = 2
+            ..label = FieldDescriptorProto_Label.LABEL_OPTIONAL,
+        ])
+        ..options = (MessageOptions()..mapEntry = true))
+      ..enumType.add(EnumDescriptorProto()
+        ..name = 'PhoneType'
+        ..value.addAll([
+          EnumValueDescriptorProto()
+            ..name = 'MOBILE'
+            ..number = 0,
+          EnumValueDescriptorProto()
+            ..name = 'HOME'
+            ..number = 1,
+        ]));
+
+    final fg = FileGenerator(proto3File, options);
+    final mg = MessageGenerator.topLevel(contact, fg, {}, null, <String>{}, 0);
+
+    final ctx = GenerationContext(options);
+    mg.register(ctx);
+    mg.resolve(ctx);
+
+    var writer = IndentingWriter(filename: '');
+    mg.generate(writer);
+    expectMatchesGoldenFile(
+        writer.toString(), 'test/goldens/messageGeneratorOpenEnums');
+
+    writer = IndentingWriter(filename: '');
+    mg.generateEnums(writer);
+    expectMatchesGoldenFile(
+        writer.toString(), 'test/goldens/messageGeneratorOpenEnums.pbenum');
+  });
+
   test('testMetadataIndices', () {
     final options = parseGenerationOptions(
         CodeGeneratorRequest()..parameter = 'disable_constructor_args',

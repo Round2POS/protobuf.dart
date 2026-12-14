@@ -46,6 +46,9 @@ class EnumGenerator extends ProtobufContainer {
             : '${parent.fullName}.${descriptor.name}',
         _descriptor = descriptor {
     final usedNames = {...reservedEnumNames};
+    if (descriptor.value.any(_hasLabel)) {
+      usedNames.add('label');
+    }
     for (var i = 0; i < descriptor.value.length; i++) {
       final value = descriptor.value[i];
       final canonicalValue =
@@ -83,6 +86,26 @@ class EnumGenerator extends ProtobufContainer {
 
   @override
   FileGenerator? get fileGen => parent.fileGen;
+
+  /// Whether this enum is open.
+  ///
+  /// A field of an open enum keeps numbers the enum does not define. Enums of
+  /// proto3 files are open, and proto2 ones are closed.
+  bool get isOpen => fileGen!.syntax == ProtoSyntax.proto3;
+
+  /// The name of the private subclass for the values of an open enum that
+  /// the enum does not define.
+  String get _unknownClassname => '_$classname\$Unknown';
+
+  static bool _hasLabel(EnumValueDescriptorProto value) =>
+      value.options.hasExtension(Dart_options.label);
+
+  /// The label option of each canonical value that has one, by number.
+  late final Map<int, String> _labels = {
+    for (final value in _canonicalValues)
+      if (_hasLabel(value))
+        value.number: value.options.getExtension(Dart_options.label) as String,
+  };
 
   /// Make this enum available as a field type.
   void register(GenerationContext ctx) {
@@ -180,13 +203,48 @@ class EnumGenerator extends ProtobufContainer {
           ' $protobufImportPrefix.ProtobufEnum.initByValue(values);');
       out.println('static $classname? valueOf($coreImportPrefix.int value) =>'
           ' _byValue[value];');
+      if (isOpen) {
+        out.println(
+            'static $classname \$unknown($coreImportPrefix.int value) =>'
+            ' $_unknownClassname(value);');
+      }
+      if (_labels.isNotEmpty) {
+        _generateLabel(out);
+      }
       out.println();
 
       out.println('const $classname._(super.v, super.n);');
     });
+
+    if (isOpen) {
+      if (_descriptor.options.deprecated) {
+        out.println(
+            '@$coreImportPrefix.Deprecated(\'This enum is deprecated\')');
+      }
+      out.addBlock(
+          'class $_unknownClassname extends $classname'
+              ' with $protobufImportPrefix.UnknownEnumValue {',
+          '}\n', () {
+        out.println(
+            "$_unknownClassname($coreImportPrefix.int v) : super._(v, '');");
+      });
+    }
   }
 
   /// Writes a Dart constant containing the JSON for the EnumProtoDescriptor.
+  /// Writes the `label` getter: a value's label option, else its number.
+  void _generateLabel(IndentingWriter out) {
+    out.println();
+    out.println('static const $coreImportPrefix.Map<$coreImportPrefix.int,'
+        ' $coreImportPrefix.String> _labels = {');
+    for (final entry in _labels.entries) {
+      out.println('  ${entry.key}: ${quoted(entry.value)},');
+    }
+    out.println('};');
+    out.println(
+        '$coreImportPrefix.String get label => _labels[value] ?? \'\$value\';');
+  }
+
   void generateConstants(IndentingWriter out) {
     final name = getJsonConstant(fileGen!);
     final json = _descriptor.writeToJsonMap();

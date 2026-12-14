@@ -1,0 +1,25 @@
+// Copyright (c) 2026, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package enum_label;
+
+import "dart_options.proto";
+
+enum Provider {
+  PROVIDER_UNKNOWN = 0 [(dart_options.label) = "Unknown"];
+  PROVIDER_PAX = 1 [(dart_options.label) = "Pax"];
+  PROVIDER_VALOR = 2 [(dart_options.label) = "Valor's $ay"];
+  PROVIDER_NO_LABEL = 3;
+}
+
+enum Unlabeled {
+  UNLABELED_UNKNOWN = 0;
+  label = 1;
+}
+
+message ProviderHolder {
+  Provider provider = 1;
+}

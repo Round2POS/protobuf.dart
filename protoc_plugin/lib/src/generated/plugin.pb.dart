@@ -47,9 +47,11 @@ class Version extends $pb.GeneratedMessage {
   factory Version.fromBuffer($core.List<$core.int> i,
           [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromBuffer(i, r);
-  factory Version.fromJson($core.String i,
-          [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(i, r);
+  factory Version.fromJson($core.Map<$core.String, $core.dynamic> json) =>
+      create()..mergeFromProto3Json(json, ignoreUnknownFields: true);
+  $core.Map<$core.String, $core.dynamic> toJson() =>
+      toProto3Json(enumsAsNumbers: true)!
+          as $core.Map<$core.String, $core.dynamic>;
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Version',
@@ -161,9 +163,12 @@ class CodeGeneratorRequest extends $pb.GeneratedMessage {
   factory CodeGeneratorRequest.fromBuffer($core.List<$core.int> i,
           [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromBuffer(i, r);
-  factory CodeGeneratorRequest.fromJson($core.String i,
-          [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(i, r);
+  factory CodeGeneratorRequest.fromJson(
+          $core.Map<$core.String, $core.dynamic> json) =>
+      create()..mergeFromProto3Json(json, ignoreUnknownFields: true);
+  $core.Map<$core.String, $core.dynamic> toJson() =>
+      toProto3Json(enumsAsNumbers: true)!
+          as $core.Map<$core.String, $core.dynamic>;
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CodeGeneratorRequest',
@@ -281,9 +286,12 @@ class CodeGeneratorResponse_File extends $pb.GeneratedMessage {
   factory CodeGeneratorResponse_File.fromBuffer($core.List<$core.int> i,
           [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromBuffer(i, r);
-  factory CodeGeneratorResponse_File.fromJson($core.String i,
-          [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(i, r);
+  factory CodeGeneratorResponse_File.fromJson(
+          $core.Map<$core.String, $core.dynamic> json) =>
+      create()..mergeFromProto3Json(json, ignoreUnknownFields: true);
+  $core.Map<$core.String, $core.dynamic> toJson() =>
+      toProto3Json(enumsAsNumbers: true)!
+          as $core.Map<$core.String, $core.dynamic>;
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CodeGeneratorResponse.File',
@@ -449,9 +457,12 @@ class CodeGeneratorResponse extends $pb.GeneratedMessage {
   factory CodeGeneratorResponse.fromBuffer($core.List<$core.int> i,
           [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromBuffer(i, r);
-  factory CodeGeneratorResponse.fromJson($core.String i,
-          [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(i, r);
+  factory CodeGeneratorResponse.fromJson(
+          $core.Map<$core.String, $core.dynamic> json) =>
+      create()..mergeFromProto3Json(json, ignoreUnknownFields: true);
+  $core.Map<$core.String, $core.dynamic> toJson() =>
+      toProto3Json(enumsAsNumbers: true)!
+          as $core.Map<$core.String, $core.dynamic>;
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CodeGeneratorResponse',

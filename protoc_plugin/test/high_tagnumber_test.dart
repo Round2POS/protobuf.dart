@@ -14,8 +14,8 @@ void main() {
     expect(M.fromBuffer((M()..b = 42).writeToBuffer()), M()..b = 42);
   });
   test('round trip 29 bit tag number, jspblite2', () {
-    expect(M.fromJson((M()..a = 43).writeToJson()), M()..a = 43);
-    expect(M.fromJson((M()..b = 43).writeToJson()), M()..b = 43);
+    expect((M()..mergeFromJson((M()..a = 43).writeToJson())), M()..a = 43);
+    expect((M()..mergeFromJson((M()..b = 43).writeToJson())), M()..b = 43);
   });
   test('unknown fields', () {
     final empty = Empty.fromBuffer((M()..a = 44).writeToBuffer());

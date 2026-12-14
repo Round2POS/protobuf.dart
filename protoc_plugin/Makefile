@@ -29,6 +29,7 @@ TEST_PROTO_LIST = \
 	default_value_escape \
 	entity \
 	enum_extension \
+	enum_label \
 	enum_name \
 	extend_unittest \
 	ExtensionEnumNameConflict \
@@ -58,6 +59,7 @@ TEST_PROTO_LIST = \
 	package2 \
 	package3 \
 	proto2_repeated \
+	proto3_enum \
 	proto3_optional \
 	proto3_repeated \
 	service \

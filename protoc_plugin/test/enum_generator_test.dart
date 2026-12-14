@@ -36,4 +36,25 @@ void main() {
     expectMatchesGoldenFile(
         writer.sourceLocationInfo.toString(), 'test/goldens/enum.meta');
   });
+
+  test('testOpenEnumGenerator', () {
+    final ed = EnumDescriptorProto()
+      ..name = 'PhoneType'
+      ..value.addAll([
+        EnumValueDescriptorProto()
+          ..name = 'MOBILE'
+          ..number = 0,
+        EnumValueDescriptorProto()
+          ..name = 'HOME'
+          ..number = 1,
+      ]);
+    final writer = IndentingWriter(filename: 'sample.proto');
+    final fg = FileGenerator(
+        FileDescriptorProto()..syntax = 'proto3', GenerationOptions());
+    final eg = EnumGenerator.topLevel(ed, fg, <String>{}, 0);
+    eg.generate(writer);
+    expectMatchesGoldenFile(writer.toString(), 'test/goldens/openEnum');
+    expectMatchesGoldenFile(
+        writer.sourceLocationInfo.toString(), 'test/goldens/openEnum.meta');
+  });
 }

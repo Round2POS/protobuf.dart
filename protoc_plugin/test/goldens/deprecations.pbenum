@@ -27,8 +27,14 @@ class A extends $pb.ProtobufEnum {
   static final $core.Map<$core.int, A> _byValue =
       $pb.ProtobufEnum.initByValue(values);
   static A? valueOf($core.int value) => _byValue[value];
+  static A $unknown($core.int value) => _A$Unknown(value);
 
   const A._(super.v, super.n);
+}
+
+@$core.Deprecated('This enum is deprecated')
+class _A$Unknown extends A with $pb.UnknownEnumValue {
+  _A$Unknown($core.int v) : super._(v, '');
 }
 
 const _omitEnumNames = $core.bool.fromEnvironment('protobuf.omit_enum_names');

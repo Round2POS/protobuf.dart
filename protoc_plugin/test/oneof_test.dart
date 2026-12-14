@@ -107,7 +107,7 @@ void main() {
     var foo = Foo()..second = 1;
     expectSecondSet(foo);
 
-    foo = Foo.fromJson(foo.writeToJson());
+    foo = (Foo()..mergeFromJson(foo.writeToJson()));
     expect(foo.whichOneofField(), Foo_OneofField.second);
     expectSecondSet(foo);
   });
@@ -134,7 +134,7 @@ void main() {
     final jsonConcat =
         '${foo2.writeToJson().substring(0, foo2.writeToJson().length - 1)}, '
         '${foo.writeToJson().substring(1)}';
-    foo = Foo.fromJson(jsonConcat);
+    foo = (Foo()..mergeFromJson(jsonConcat));
     expectFirstSet(foo);
   });
 

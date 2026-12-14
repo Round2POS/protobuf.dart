@@ -20,7 +20,8 @@ class Int64 extends $pb.GeneratedMessage {
   factory Int64() => create();
   Int64._() : super();
   factory Int64.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
-  factory Int64.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+  factory Int64.fromJson($core.Map<$core.String, $core.dynamic> json) => create()..mergeFromProto3Json(json, ignoreUnknownFields: true);
+  $core.Map<$core.String, $core.dynamic> toJson() => toProto3Json(enumsAsNumbers: true)! as $core.Map<$core.String, $core.dynamic>;
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'Int64', createEmptyInstance: create)
     ..aInt64(1, _omitFieldNames ? '' : 'value')

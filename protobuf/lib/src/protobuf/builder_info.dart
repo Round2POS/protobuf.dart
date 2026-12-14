@@ -63,7 +63,8 @@ class BuilderInfo {
       CreateBuilderFunc? subBuilder,
       ValueOfFunc? valueOf,
       List<ProtobufEnum>? enumValues,
-      {String? protoName}) {
+      {String? protoName,
+      UnknownEnumFunc? unknownEnum}) {
     final index = byIndex.length;
     final fieldInfo = (tagNumber == 0)
         ? FieldInfo.dummy(index)
@@ -72,6 +73,7 @@ class BuilderInfo {
             subBuilder: subBuilder,
             valueOf: valueOf,
             enumValues: enumValues,
+            unknownEnum: unknownEnum,
             protoName: protoName);
     _addField(fieldInfo);
   }
@@ -100,13 +102,15 @@ class BuilderInfo {
       ValueOfFunc? valueOf,
       List<ProtobufEnum>? enumValues,
       {ProtobufEnum? defaultEnumValue,
-      String? protoName}) {
+      String? protoName,
+      UnknownEnumFunc? unknownEnum}) {
     final index = byIndex.length;
     _addField(FieldInfo<T>.repeated(
         name, tagNumber, index, fieldType, check, subBuilder,
         valueOf: valueOf,
         enumValues: enumValues,
         defaultEnumValue: defaultEnumValue,
+        unknownEnum: unknownEnum,
         protoName: protoName));
   }
 
@@ -128,10 +132,11 @@ class BuilderInfo {
       CreateBuilderFunc? subBuilder,
       ValueOfFunc? valueOf,
       List<ProtobufEnum>? enumValues,
-      String? protoName}) {
+      String? protoName,
+      UnknownEnumFunc? unknownEnum}) {
     add<T>(tagNumber, name, fieldType, defaultOrMaker, subBuilder, valueOf,
         enumValues,
-        protoName: protoName);
+        protoName: protoName, unknownEnum: unknownEnum);
   }
 
   /// Adds PbFieldType.OS String with no default value to reduce generated
@@ -171,10 +176,11 @@ class BuilderInfo {
       {dynamic defaultOrMaker,
       ValueOfFunc? valueOf,
       List<ProtobufEnum>? enumValues,
-      String? protoName}) {
+      String? protoName,
+      UnknownEnumFunc? unknownEnum}) {
     add<T>(
         tagNumber, name, fieldType, defaultOrMaker, null, valueOf, enumValues,
-        protoName: protoName);
+        protoName: protoName, unknownEnum: unknownEnum);
   }
 
   // Repeated, not a message, group, or enum.
@@ -191,11 +197,14 @@ class BuilderInfo {
       ValueOfFunc? valueOf,
       List<ProtobufEnum>? enumValues,
       ProtobufEnum? defaultEnumValue,
-      String? protoName}) {
+      String? protoName,
+      UnknownEnumFunc? unknownEnum}) {
     assert(_isGroupOrMessage(fieldType) || _isEnum(fieldType));
     addRepeated<T>(tagNumber, name, fieldType, _checkNotNull, subBuilder,
         valueOf, enumValues,
-        defaultEnumValue: defaultEnumValue, protoName: protoName);
+        defaultEnumValue: defaultEnumValue,
+        protoName: protoName,
+        unknownEnum: unknownEnum);
   }
 
   void aOM<T extends GeneratedMessage>(int tagNumber, String name,
@@ -242,12 +251,14 @@ class BuilderInfo {
       ProtobufEnum? defaultEnumValue,
       PackageName packageName = const PackageName(''),
       String? protoName,
-      dynamic valueDefaultOrMaker}) {
+      dynamic valueDefaultOrMaker,
+      UnknownEnumFunc? unknownEnum}) {
     final mapEntryBuilderInfo = BuilderInfo(entryClassName,
         package: packageName)
       ..add(PbMap._keyFieldNumber, 'key', keyFieldType, null, null, null, null)
       ..add(PbMap._valueFieldNumber, 'value', valueFieldType,
-          valueDefaultOrMaker, valueCreator, valueOf, enumValues);
+          valueDefaultOrMaker, valueCreator, valueOf, enumValues,
+          unknownEnum: unknownEnum);
 
     addMapField<K, V>(tagNumber, name, keyFieldType, valueFieldType,
         mapEntryBuilderInfo, valueCreator,
@@ -321,15 +332,18 @@ class BuilderInfo {
     return subBuilderFunc!();
   }
 
+  /// Returns the enum value for [rawValue] in the field with [tagNumber].
+  ///
+  /// Returns `null` when the enum does not define [rawValue] and the field is
+  /// closed.
   ProtobufEnum? _decodeEnum(
       int tagNumber, ExtensionRegistry? registry, int rawValue) {
-    final f = valueOfFunc(tagNumber);
-    if (f != null) {
-      return f(rawValue);
+    final field = fieldInfo[tagNumber];
+    if (field != null && field.valueOf != null) {
+      return field.valueOf!(rawValue) ?? field.unknownEnum?.call(rawValue);
     }
-    return registry
-        ?.getExtension(qualifiedMessageName, tagNumber)
-        ?.valueOf
-        ?.call(rawValue);
+    final extension = registry?.getExtension(qualifiedMessageName, tagNumber);
+    return extension?.valueOf?.call(rawValue) ??
+        extension?.unknownEnum?.call(rawValue);
   }
 }

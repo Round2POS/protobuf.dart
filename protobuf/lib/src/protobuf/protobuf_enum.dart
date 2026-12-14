@@ -51,3 +51,29 @@ class ProtobufEnum {
   @override
   String toString() => name == '' ? value.toString() : name;
 }
+
+/// Creates the value of an open enum for a [value] number that the enum class
+/// does not define.
+///
+/// Generated code passes one per enum field of a proto3 file. With it, the
+/// field keeps such a number when it decodes one instead of dropping it.
+typedef UnknownEnumFunc = ProtobufEnum Function(int value);
+
+/// A value of an open enum whose number the enum class does not define.
+///
+/// The decoder creates one when it reads such a number into a proto3 enum
+/// field. Its [name] is empty, and [toString] returns the number.
+///
+/// Two unknown values are equal when they have the same number and the same
+/// enum class. The enum's own values keep identity equality, so they still
+/// work as `const` map keys and `switch` cases.
+mixin UnknownEnumValue on ProtobufEnum {
+  @override
+  bool operator ==(Object other) =>
+      other is UnknownEnumValue &&
+      other.runtimeType == runtimeType &&
+      other.value == value;
+
+  @override
+  int get hashCode => Object.hash(runtimeType, value);
+}
